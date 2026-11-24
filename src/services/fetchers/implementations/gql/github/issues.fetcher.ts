@@ -70,13 +70,13 @@ export const getGithubIssues = async (
     return githubIssues;
 };
 
-export const FT_GQL_GITHUB_ISSUES: IFetcher = {
-    id: 'FT_GQL_GITHUB_ISSUES',
+export const FT_SNAP_GQL_GITHUB_ISSUES: IFetcher = {
+    id: 'FT_SNAP_GQL_GITHUB_ISSUES',
     temporalCapability: TemporalCapability.SNAPSHOT,
     moreInfo: {
         title: 'GitHub Issues Fetcher',
         description:
-            'Fetches every raw issue of a GitHub repository, including its URL, assignees, linked branches and closing pull request references.',
+            'Fetches every raw issue of a GitHub repository, including its linked branches and closing pull requests.',
         example: '',
     },
     fetcherConfigSchema: z.object({

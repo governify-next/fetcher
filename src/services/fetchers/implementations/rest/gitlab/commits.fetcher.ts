@@ -84,13 +84,13 @@ const getUsernamesByEmail = async (
     );
 };
 
-export const FT_REST_GITLAB_COMMITS: IFetcher = {
-    id: 'FT_REST_GITLAB_COMMITS',
+export const FT_HIST_REST_GITLAB_COMMITS: IFetcher = {
+    id: 'FT_HIST_REST_GITLAB_COMMITS',
     temporalCapability: TemporalCapability.HISTORICAL,
     moreInfo: {
         title: 'GitLab Commits Fetcher',
         description:
-            'Fetches every commit of a GitLab project across all branches, including its SHA, title, URL, parent SHAs, author name and email, authored and committed dates, and line stats (additions, deletions). Each commit also gets the username of the GitLab user that owns its author email (empty if no user owns it).',
+            'Fetches every commit of a GitLab project across all branches, including line stats and author username.',
         example: '',
     },
     fetcherConfigSchema: z.object({

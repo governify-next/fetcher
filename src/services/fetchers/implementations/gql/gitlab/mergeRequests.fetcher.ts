@@ -64,13 +64,12 @@ const getMergeRequests = async (
     return mergeRequests;
 };
 
-export const FT_GQL_GITLAB_MERGE_REQUESTS: IFetcher = {
-    id: 'FT_GQL_GITLAB_MERGE_REQUESTS',
+export const FT_HIST_GQL_GITLAB_MERGE_REQUESTS: IFetcher = {
+    id: 'FT_HIST_GQL_GITLAB_MERGE_REQUESTS',
     temporalCapability: TemporalCapability.HISTORICAL,
     moreInfo: {
         title: 'GitLab Merge Requests Fetcher',
-        description:
-            'Fetches every raw merge request of a GitLab project, including its URL, author, creation, merge and close dates, and notes with their authors, body and system note action.',
+        description: 'Fetches every raw merge request of a GitLab project, including its notes.',
         example: '',
     },
     fetcherConfigSchema: z.object({

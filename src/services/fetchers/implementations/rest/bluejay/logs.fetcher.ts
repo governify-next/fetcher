@@ -2,8 +2,8 @@ import { IFetcher } from '../../../../../types/fetcher.js';
 import { TemporalCapability } from '../../../../../types/temporal.js';
 import { z } from 'zod';
 
-export const FT_REST_BLUEJAY_REPORTER_LOGS: IFetcher = {
-    id: 'FT_REST_BLUEJAY_REPORTER_LOGS',
+export const FT_SNAP_REST_BLUEJAY_REPORTER_LOGS: IFetcher = {
+    id: 'FT_SNAP_REST_BLUEJAY_REPORTER_LOGS',
     temporalCapability: TemporalCapability.SNAPSHOT,
     moreInfo: {
         title: 'Reporter Logs Fetcher',

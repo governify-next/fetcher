@@ -162,13 +162,13 @@ const getClosedIssues = async (
     return closedIssues.filter((issue) => !issue.pullRequest);
 };
 
-export const FT_GQL_ZENHUB_ISSUES: IFetcher = {
-    id: 'FT_GQL_ZENHUB_ISSUES',
+export const FT_SNAP_GQL_ZENHUB_ISSUES: IFetcher = {
+    id: 'FT_SNAP_GQL_ZENHUB_ISSUES',
     temporalCapability: TemporalCapability.SNAPSHOT,
     moreInfo: {
         title: 'ZenHub Issues Fetcher',
         description:
-            'Fetches raw ZenHub workspace data, including pipelines with issues and closed issues.',
+            'Fetches every raw issue of a ZenHub workspace grouped by pipeline, including closed issues.',
         example: '',
     },
     fetcherConfigSchema: z.object({

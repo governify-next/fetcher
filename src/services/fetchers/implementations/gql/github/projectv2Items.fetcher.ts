@@ -199,13 +199,13 @@ const getHistoricalProjectItems = async (projectId: string, token: string) => {
     return items;
 };
 
-export const FT_GQL_GITHUB_PROJECTV2_ITEMS: IFetcher = {
-    id: 'FT_GQL_GITHUB_PROJECTV2_ITEMS',
+export const FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS: IFetcher = {
+    id: 'FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS',
     temporalCapability: TemporalCapability.SNAPSHOT,
     moreInfo: {
-        title: 'GitHub ProjectV2 Items Fetcher',
+        title: 'GitHub ProjectV2 Snapshot Items Fetcher',
         description:
-            'Fetches every raw item from all GitHub ProjectsV2 attached to a repository, including field values, content, issue URL, assignees, linked branches and closing pull requests, without historical information.',
+            'Fetches every raw item from all GitHub ProjectsV2 attached to a repository, including its status, linked branches and closing pull requests.',
         example: '',
     },
     fetcherConfigSchema: z.object({
@@ -228,13 +228,13 @@ export const FT_GQL_GITHUB_PROJECTV2_ITEMS: IFetcher = {
     },
 };
 
-export const FT_GQL_GITHUB_PROJECTV2_ITEMS_HISTORICAL: IFetcher = {
-    id: 'FT_GQL_GITHUB_PROJECTV2_ITEMS_HISTORICAL',
+export const FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS: IFetcher = {
+    id: 'FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS',
     temporalCapability: TemporalCapability.HISTORICAL,
     moreInfo: {
-        title: 'GitHub ProjectV2 Items Fetcher',
+        title: 'GitHub ProjectV2 Historical Items Fetcher',
         description:
-            'Fetches every item from GitHub ProjectV2 boards associated to the given repository, including basic and historical information with assignees and issue type.',
+            'Fetches every raw item from all GitHub ProjectsV2 attached to a repository, including its status, assignee, issue type and linked pull request history.',
         example: '',
     },
     fetcherConfigSchema: z.object({

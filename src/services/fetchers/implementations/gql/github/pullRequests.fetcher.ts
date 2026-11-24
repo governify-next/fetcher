@@ -79,13 +79,13 @@ const getPullRequests = async (
     return pullRequests;
 };
 
-export const FT_GQL_GITHUB_PULL_REQUESTS: IFetcher = {
-    id: 'FT_GQL_GITHUB_PULL_REQUESTS',
+export const FT_HIST_GQL_GITHUB_PULL_REQUESTS: IFetcher = {
+    id: 'FT_HIST_GQL_GITHUB_PULL_REQUESTS',
     temporalCapability: TemporalCapability.HISTORICAL,
     moreInfo: {
         title: 'GitHub Pull Requests Fetcher',
         description:
-            'Fetches every raw pull request of a GitHub repository, including its URL, author, mergedBy, comments and reviews with their authors and body text.',
+            'Fetches every raw pull request of a GitHub repository, including its comments and reviews.',
         example: '',
     },
     fetcherConfigSchema: z.object({

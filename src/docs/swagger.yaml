@@ -602,7 +602,7 @@ components:
                 `FT_SNAP_REST_BLUEJAY_REPORTER_LOGS`, `FT_SNAP_GQL_GITHUB_ISSUES`,
                 `FT_HIST_GQL_GITHUB_PULL_REQUESTS`, `FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS`,
                 `FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS`, `FT_SNAP_GQL_ZENHUB_ISSUES`,
-                `FT_HIST_REST_GITLAB_COMMITS`, `FT_SNAP_REST_GITLAB_ITEMS`, and
+                `FT_HIST_REST_GITLAB_COMMITS`, `FT_SNAP_REST_GITLAB_ISSUES`, and
                 `FT_HIST_GQL_GITLAB_MERGE_REQUESTS`.
             schema:
                 type: string
@@ -1084,7 +1084,7 @@ components:
         GitLabFetcherConfig:
             type: object
             description: |
-                Configuration for `FT_HIST_REST_GITLAB_COMMITS`, `FT_SNAP_REST_GITLAB_ITEMS`, and
+                Configuration for `FT_HIST_REST_GITLAB_COMMITS`, `FT_SNAP_REST_GITLAB_ISSUES`, and
                 `FT_HIST_GQL_GITLAB_MERGE_REQUESTS`
             additionalProperties: false
             properties:
