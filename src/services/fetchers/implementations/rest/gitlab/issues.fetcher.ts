@@ -55,7 +55,7 @@ const getItems = async (
 export const FT_SNAP_REST_GITLAB_ISSUES: IFetcher = {
     id: 'FT_SNAP_REST_GITLAB_ISSUES',
     temporalCapability: TemporalCapability.SNAPSHOT,
-    moreInfo: {
+    info: {
         title: 'GitLab Issues Fetcher',
         description:
             'Fetches every raw issue of a GitLab project, of any state and type (issue, incident, test case or task).',

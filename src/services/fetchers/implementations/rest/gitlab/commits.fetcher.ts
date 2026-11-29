@@ -87,7 +87,7 @@ const getUsernamesByEmail = async (
 export const FT_HIST_REST_GITLAB_COMMITS: IFetcher = {
     id: 'FT_HIST_REST_GITLAB_COMMITS',
     temporalCapability: TemporalCapability.HISTORICAL,
-    moreInfo: {
+    info: {
         title: 'GitLab Commits Fetcher',
         description:
             'Fetches every commit of a GitLab project across all branches, including line stats and author username.',

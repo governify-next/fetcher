@@ -73,7 +73,7 @@ export const getGithubIssues = async (
 export const FT_SNAP_GQL_GITHUB_ISSUES: IFetcher = {
     id: 'FT_SNAP_GQL_GITHUB_ISSUES',
     temporalCapability: TemporalCapability.SNAPSHOT,
-    moreInfo: {
+    info: {
         title: 'GitHub Issues Fetcher',
         description:
             'Fetches every raw issue of a GitHub repository, including its linked branches and closing pull requests.',

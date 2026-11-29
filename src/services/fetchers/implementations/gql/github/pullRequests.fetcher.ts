@@ -82,7 +82,7 @@ const getPullRequests = async (
 export const FT_HIST_GQL_GITHUB_PULL_REQUESTS: IFetcher = {
     id: 'FT_HIST_GQL_GITHUB_PULL_REQUESTS',
     temporalCapability: TemporalCapability.HISTORICAL,
-    moreInfo: {
+    info: {
         title: 'GitHub Pull Requests Fetcher',
         description:
             'Fetches every raw pull request of a GitHub repository, including its comments and reviews.',

@@ -202,7 +202,7 @@ const getHistoricalProjectItems = async (projectId: string, token: string) => {
 export const FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS: IFetcher = {
     id: 'FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS',
     temporalCapability: TemporalCapability.SNAPSHOT,
-    moreInfo: {
+    info: {
         title: 'GitHub ProjectV2 Snapshot Items Fetcher',
         description:
             'Fetches every raw item from all GitHub ProjectsV2 attached to a repository, including its status, linked branches and closing pull requests.',
@@ -231,7 +231,7 @@ export const FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS: IFetcher = {
 export const FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS: IFetcher = {
     id: 'FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS',
     temporalCapability: TemporalCapability.HISTORICAL,
-    moreInfo: {
+    info: {
         title: 'GitHub ProjectV2 Historical Items Fetcher',
         description:
             'Fetches every raw item from all GitHub ProjectsV2 attached to a repository, including its status, assignee, issue type and linked pull request history.',

@@ -67,7 +67,7 @@ const getMergeRequests = async (
 export const FT_HIST_GQL_GITLAB_MERGE_REQUESTS: IFetcher = {
     id: 'FT_HIST_GQL_GITLAB_MERGE_REQUESTS',
     temporalCapability: TemporalCapability.HISTORICAL,
-    moreInfo: {
+    info: {
         title: 'GitLab Merge Requests Fetcher',
         description: 'Fetches every raw merge request of a GitLab project, including its notes.',
         example: '',

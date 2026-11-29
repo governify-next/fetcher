@@ -165,7 +165,7 @@ const getClosedIssues = async (
 export const FT_SNAP_GQL_ZENHUB_ISSUES: IFetcher = {
     id: 'FT_SNAP_GQL_ZENHUB_ISSUES',
     temporalCapability: TemporalCapability.SNAPSHOT,
-    moreInfo: {
+    info: {
         title: 'ZenHub Issues Fetcher',
         description:
             'Fetches every raw issue of a ZenHub workspace grouped by pipeline, including closed issues.',

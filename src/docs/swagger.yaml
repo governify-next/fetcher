@@ -974,8 +974,8 @@ components:
                         - `HISTORICAL`: the source can answer for `effectiveAt`, so missing results may be
                           fetched in both `CAPTURE` and `REPLAY`.
                     example: SNAPSHOT
-                moreInfo:
-                    $ref: '#/components/schemas/FetcherMoreInfo'
+                info:
+                    $ref: '#/components/schemas/FetcherInfo'
                 fetcherConfigSchema:
                     type: object
                     description: Internal Zod schema serialized as JSON. Its structure is library-specific.
@@ -987,11 +987,11 @@ components:
             required:
                 - id
                 - temporalCapability
-                - moreInfo
+                - info
                 - fetcherConfigSchema
                 - fetchScript
 
-        FetcherMoreInfo:
+        FetcherInfo:
             type: object
             description: Human-readable fetcher metadata
             additionalProperties: false

@@ -5,7 +5,7 @@ import { z } from 'zod';
 export const FT_SNAP_REST_BLUEJAY_REPORTER_LOGS: IFetcher = {
     id: 'FT_SNAP_REST_BLUEJAY_REPORTER_LOGS',
     temporalCapability: TemporalCapability.SNAPSHOT,
-    moreInfo: {
+    info: {
         title: 'Reporter Logs Fetcher',
         description: 'Fetches reporter logs from the Bluejay system.',
         example: '',
