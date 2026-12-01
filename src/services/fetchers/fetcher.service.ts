@@ -3,24 +3,28 @@ import { IFetcher } from '../../types/fetcher.js';
 import { ITemporalContext, TemporalCapability, TemporalMode } from '../../types/temporal.js';
 import { ValidationError } from '../../utils/customErrors.js';
 
-import { FT_REST_BLUEJAY_REPORTER_LOGS } from './implementations/rest/bluejay/logs.fetcher.js';
-import { FT_GQL_GITHUB_PULL_REQUESTS } from './implementations/gql/github/pullRequests.fetcher.js';
-import { FT_GQL_GITHUB_ISSUES } from './implementations/gql/github/issues.fetcher.js';
-import { FT_GQL_ZENHUB_ISSUES } from './implementations/gql/zenhub/issues.fetcher.js';
-import { FT_GQL_GITHUB_PROJECTV2_ITEMS } from './implementations/gql/github/projectv2Items.fetcher.js';
-import { FT_REST_GITLAB_COMMITS } from './implementations/rest/gitlab/commits.fetcher.js';
-import { FT_GQL_GITLAB_MERGE_REQUESTS } from './implementations/gql/gitlab/mergeRequests.fetcher.js';
-import { FT_REST_GITLAB_ITEMS } from './implementations/rest/gitlab/items.fetcher.js';
+import { FT_SNAP_REST_BLUEJAY_REPORTER_LOGS } from './implementations/rest/bluejay/logs.fetcher.js';
+import { FT_HIST_GQL_GITHUB_PULL_REQUESTS } from './implementations/gql/github/pullRequests.fetcher.js';
+import { FT_SNAP_GQL_GITHUB_ISSUES } from './implementations/gql/github/issues.fetcher.js';
+import { FT_SNAP_GQL_ZENHUB_ISSUES } from './implementations/gql/zenhub/issues.fetcher.js';
+import {
+    FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS,
+    FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS,
+} from './implementations/gql/github/projectv2Items.fetcher.js';
+import { FT_HIST_REST_GITLAB_COMMITS } from './implementations/rest/gitlab/commits.fetcher.js';
+import { FT_HIST_GQL_GITLAB_MERGE_REQUESTS } from './implementations/gql/gitlab/mergeRequests.fetcher.js';
+import { FT_SNAP_REST_GITLAB_ISSUES } from './implementations/rest/gitlab/issues.fetcher.js';
 
 export const fetchers: Record<string, IFetcher> = {
-    FT_REST_BLUEJAY_REPORTER_LOGS,
-    FT_GQL_GITHUB_PULL_REQUESTS,
-    FT_GQL_GITHUB_ISSUES,
-    FT_GQL_ZENHUB_ISSUES,
-    FT_GQL_GITHUB_PROJECTV2_ITEMS,
-    FT_REST_GITLAB_COMMITS,
-    FT_GQL_GITLAB_MERGE_REQUESTS,
-    FT_REST_GITLAB_ITEMS,
+    FT_SNAP_REST_BLUEJAY_REPORTER_LOGS,
+    FT_HIST_GQL_GITHUB_PULL_REQUESTS,
+    FT_SNAP_GQL_GITHUB_ISSUES,
+    FT_SNAP_GQL_ZENHUB_ISSUES,
+    FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS,
+    FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS,
+    FT_HIST_REST_GITLAB_COMMITS,
+    FT_HIST_GQL_GITLAB_MERGE_REQUESTS,
+    FT_SNAP_REST_GITLAB_ISSUES,
 };
 
 const injectFetchScriptStringToMetric = (

@@ -52,13 +52,13 @@ const getItems = async (
     return items;
 };
 
-export const FT_REST_GITLAB_ITEMS: IFetcher = {
-    id: 'FT_REST_GITLAB_ITEMS',
+export const FT_SNAP_REST_GITLAB_ISSUES: IFetcher = {
+    id: 'FT_SNAP_REST_GITLAB_ISSUES',
     temporalCapability: TemporalCapability.SNAPSHOT,
-    moreInfo: {
-        title: 'GitLab Items Fetcher',
+    info: {
+        title: 'GitLab Issues Fetcher',
         description:
-            'Fetches every work item of a GitLab project in any state and of any type (issue, task, incident, test case), including its URL, type, author, assignees, who closed it, and creation and close dates.',
+            'Fetches every raw issue of a GitLab project, of any state and type (issue, incident, test case or task).',
         example: '',
     },
     fetcherConfigSchema: z.object({

@@ -271,6 +271,7 @@ paths:
                                             fetcherConfig:
                                                 owner: governify
                                                 repository: fetcher
+                                                installationId: 12345678
                                             configHash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
                                             data: null
                                             createdAt: '2026-04-10T09:30:00.000Z'
@@ -296,6 +297,7 @@ paths:
                                             fetcherConfig:
                                                 owner: governify
                                                 repository: fetcher
+                                                installationId: 12345678
                                             configHash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
                                             data:
                                                 issues:
@@ -324,6 +326,7 @@ paths:
                                             fetcherConfig:
                                                 owner: governify
                                                 repository: fetcher
+                                                installationId: 12345678
                                             configHash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
                                             data: null
                                             createdAt: '2026-04-17T12:00:00.000Z'
@@ -347,12 +350,27 @@ paths:
                                             status: COMPLETED
                                             unavailableReason: null
                                             fetcherConfig:
-                                                latitude: 37.39
-                                                longitude: -5.99
+                                                projectIds:
+                                                    - PVT_kwDOBexample
+                                                installationId: 12345678
                                             configHash: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
                                             data:
-                                                temperature: 21.4
-                                                unit: celsius
+                                                - content:
+                                                      __typename: Issue
+                                                      number: 42
+                                                      url: https://github.com/governify/fetcher/issues/42
+                                                      title: Add historical fetcher
+                                                      timelineItems:
+                                                          nodes:
+                                                              - __typename: ProjectV2ItemStatusChangedEvent
+                                                                createdAt: '2026-04-08T10:00:00Z'
+                                                                previousStatus: Todo
+                                                                status: In progress
+                                                              - __typename: AssignedEvent
+                                                                createdAt: '2026-04-08T10:05:00Z'
+                                                                assignee:
+                                                                    __typename: User
+                                                                    login: alice
                                             createdAt: '2026-04-17T12:00:00.000Z'
                                             updatedAt: '2026-04-17T12:00:00.220Z'
                                             __v: 0
@@ -376,6 +394,7 @@ paths:
                                             fetcherConfig:
                                                 owner: governify
                                                 repository: fetcher
+                                                installationId: 12345678
                                             configHash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
                                             data: null
                                             createdAt: '2026-04-10T09:29:55.000Z'
@@ -579,13 +598,15 @@ components:
             in: path
             required: true
             description: |
-                Registered fetcher identifier. Current examples:
-                `FT_REST_BLUEJAY_REPORTER_LOGS`, `FT_GQL_GITHUB_PROJECTV2_ITEMS`,
-                `FT_GQL_GITHUB_PULL_REQUESTS`, `FT_GQL_GITHUB_ISSUES`, and
-                `FT_GQL_ZENHUB_ISSUES`.
+                Registered fetcher identifier. Current fetchers:
+                `FT_SNAP_REST_BLUEJAY_REPORTER_LOGS`, `FT_SNAP_GQL_GITHUB_ISSUES`,
+                `FT_HIST_GQL_GITHUB_PULL_REQUESTS`, `FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS`,
+                `FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS`, `FT_SNAP_GQL_ZENHUB_ISSUES`,
+                `FT_HIST_REST_GITLAB_COMMITS`, `FT_SNAP_REST_GITLAB_ISSUES`, and
+                `FT_HIST_GQL_GITLAB_MERGE_REQUESTS`.
             schema:
                 type: string
-                example: FT_GQL_GITHUB_ISSUES
+                example: FT_SNAP_GQL_GITHUB_ISSUES
         fetchResultId:
             name: fetchResultId
             in: path
@@ -602,7 +623,7 @@ components:
             description: Fetcher identifier to check; it does not have to be registered.
             schema:
                 type: string
-                example: FT_GQL_GITHUB_ISSUES
+                example: FT_SNAP_GQL_GITHUB_ISSUES
         isAsync:
             name: isAsync
             in: query
@@ -645,7 +666,7 @@ components:
                                 fetcherConfig:
                                     owner: governify
                                     repository: fetcher
-                                    token: github_pat_example
+                                    installationId: 12345678
                         historicalReplay:
                             summary: Direct historical query for a past instant
                             value:
@@ -653,8 +674,9 @@ components:
                                     effectiveAt: '2026-04-01T09:30:00.000Z'
                                     mode: REPLAY
                                 fetcherConfig:
-                                    latitude: 37.39
-                                    longitude: -5.99
+                                    projectIds:
+                                        - PVT_kwDOBexample
+                                    installationId: 12345678
         ValidateFetcherBody:
             description: Optional request body containing the configuration to validate
             content:
@@ -668,7 +690,7 @@ components:
                         fetcherConfig:
                             owner: governify
                             repository: fetcher
-                            token: github_pat_example
+                            installationId: 12345678
 
         GenerateFetchResultBody:
             description: |
@@ -697,7 +719,7 @@ components:
                                 fetcherConfig:
                                     owner: governify
                                     repository: fetcher
-                                    token: github_pat_example
+                                    installationId: 12345678
                         replaySnapshot:
                             summary: Reuse a previously captured snapshot or return UNAVAILABLE
                             value:
@@ -707,7 +729,7 @@ components:
                                 fetcherConfig:
                                     owner: governify
                                     repository: fetcher
-                                    token: github_pat_example
+                                    installationId: 12345678
                         captureHistorical:
                             summary: Capture data from a historical-capable source
                             value:
@@ -715,8 +737,9 @@ components:
                                     effectiveAt: '2026-04-10T09:30:00.000Z'
                                     mode: CAPTURE
                                 fetcherConfig:
-                                    latitude: 37.39
-                                    longitude: -5.99
+                                    projectIds:
+                                        - PVT_kwDOBexample
+                                    installationId: 12345678
                         replayHistorical:
                             summary: Reuse cached data or query a historical source
                             value:
@@ -724,8 +747,9 @@ components:
                                     effectiveAt: '2026-04-01T09:30:00.000Z'
                                     mode: REPLAY
                                 fetcherConfig:
-                                    latitude: 37.39
-                                    longitude: -5.99
+                                    projectIds:
+                                        - PVT_kwDOBexample
+                                    installationId: 12345678
 
         UpdateFetchResultBody:
             description: Request body for updating a fetch result
@@ -938,7 +962,7 @@ components:
                 id:
                     type: string
                     description: Registered fetcher identifier
-                    example: FT_GQL_GITHUB_ISSUES
+                    example: FT_SNAP_GQL_GITHUB_ISSUES
                 temporalCapability:
                     type: string
                     enum: [SNAPSHOT, HISTORICAL]
@@ -950,8 +974,8 @@ components:
                         - `HISTORICAL`: the source can answer for `effectiveAt`, so missing results may be
                           fetched in both `CAPTURE` and `REPLAY`.
                     example: SNAPSHOT
-                moreInfo:
-                    $ref: '#/components/schemas/FetcherMoreInfo'
+                info:
+                    $ref: '#/components/schemas/FetcherInfo'
                 fetcherConfigSchema:
                     type: object
                     description: Internal Zod schema serialized as JSON. Its structure is library-specific.
@@ -963,11 +987,11 @@ components:
             required:
                 - id
                 - temporalCapability
-                - moreInfo
+                - info
                 - fetcherConfigSchema
                 - fetchScript
 
-        FetcherMoreInfo:
+        FetcherInfo:
             type: object
             description: Human-readable fetcher metadata
             additionalProperties: false
@@ -988,26 +1012,30 @@ components:
 
         FetcherConfig:
             description: |
-                Fetcher-specific configuration. GitHub fetchers use `owner`, `repository`, and
-                `token`; the ZenHub fetcher uses `workspaceId` and `token`; the Bluejay reporter
+                Fetcher-specific configuration. GitHub repository fetchers use `owner`, `repository`,
+                and `installationId`; GitHub ProjectV2 fetchers use `projectIds` and
+                `installationId`; GitLab fetchers use `projectPath`, `token`, and an optional
+                `baseUrl`; the ZenHub fetcher uses `workspaceId` and `token`; the Bluejay reporter
                 logs fetcher uses an empty object.
             oneOf:
                 - $ref: '#/components/schemas/EmptyFetcherConfig'
-                - $ref: '#/components/schemas/GitHubFetcherConfig'
+                - $ref: '#/components/schemas/GitHubRepositoryFetcherConfig'
+                - $ref: '#/components/schemas/GitHubProjectV2FetcherConfig'
+                - $ref: '#/components/schemas/GitLabFetcherConfig'
                 - $ref: '#/components/schemas/ZenHubFetcherConfig'
             example:
                 owner: governify
                 repository: fetcher
-                token: github_pat_example
+                installationId: 12345678
 
         EmptyFetcherConfig:
             type: object
-            description: Configuration for `FT_REST_BLUEJAY_REPORTER_LOGS`
+            description: Configuration for `FT_SNAP_REST_BLUEJAY_REPORTER_LOGS`
             maxProperties: 0
 
-        GitHubFetcherConfig:
+        GitHubRepositoryFetcherConfig:
             type: object
-            description: Configuration shared by all `FT_GQL_GITHUB_*` fetchers
+            description: Configuration for `FT_SNAP_GQL_GITHUB_ISSUES` and `FT_HIST_GQL_GITHUB_PULL_REQUESTS`
             additionalProperties: false
             properties:
                 owner:
@@ -1016,18 +1044,71 @@ components:
                 repository:
                     type: string
                     example: fetcher
-                token:
-                    type: string
-                    description: GitHub token used by the upstream GraphQL request
-                    example: github_pat_example
+                installationId:
+                    type: integer
+                    minimum: 1
+                    description: |
+                        GitHub App installation ID used to obtain the installation token for the
+                        GraphQL requests.
+                    example: 12345678
             required:
                 - owner
                 - repository
+                - installationId
+
+        GitHubProjectV2FetcherConfig:
+            type: object
+            description: |
+                Configuration for `FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS` and
+                `FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS`
+            additionalProperties: false
+            properties:
+                projectIds:
+                    type: array
+                    description: GraphQL node IDs of the GitHub ProjectsV2 to fetch
+                    items:
+                        type: string
+                    example:
+                        - PVT_kwDOBexample
+                installationId:
+                    type: integer
+                    minimum: 1
+                    description: |
+                        GitHub App installation ID used to obtain the installation token for the
+                        GraphQL requests.
+                    example: 12345678
+            required:
+                - projectIds
+                - installationId
+
+        GitLabFetcherConfig:
+            type: object
+            description: |
+                Configuration for `FT_HIST_REST_GITLAB_COMMITS`, `FT_SNAP_REST_GITLAB_ISSUES`, and
+                `FT_HIST_GQL_GITLAB_MERGE_REQUESTS`
+            additionalProperties: false
+            properties:
+                baseUrl:
+                    type: string
+                    format: uri
+                    description: Base URL of the GitLab instance
+                    default: https://gitlab.com
+                    example: https://gitlab.com
+                projectPath:
+                    type: string
+                    description: Full path of the GitLab project (namespace and project name)
+                    example: governify/fetcher
+                token:
+                    type: string
+                    description: GitLab access token used by the upstream requests
+                    example: glpat_example
+            required:
+                - projectPath
                 - token
 
         ZenHubFetcherConfig:
             type: object
-            description: Configuration for `FT_GQL_ZENHUB_ISSUES`
+            description: Configuration for `FT_SNAP_GQL_ZENHUB_ISSUES`
             additionalProperties: false
             properties:
                 workspaceId:
