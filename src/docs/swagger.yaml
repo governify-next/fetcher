@@ -978,7 +978,7 @@ components:
                     $ref: '#/components/schemas/FetcherInfo'
                 fetcherConfigSchema:
                     type: object
-                    description: Internal Zod schema serialized as JSON. Its structure is library-specific.
+                    description: JSON Schema of the fetcher configuration, generated from its Zod schema.
                     additionalProperties: true
                 fetchScript:
                     type: string

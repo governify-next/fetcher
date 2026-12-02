@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { sendSuccess } from '../utils/standardResponse.js';
+import { serializeFetcher } from '../utils/fetcher.util.js';
 import * as fetcherService from '../services/fetchers/fetcher.service.js';
 import { TemporalMode } from '../types/temporal.js';
 
@@ -20,7 +21,10 @@ export const fetchFetcher = async (req: Request, res: Response, next: NextFuncti
 export const getFetchers = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const fetchers = await fetcherService.getFetchers();
-        return sendSuccess(res, { data: fetchers, message: 'Fetchers retrieved' });
+        return sendSuccess(res, {
+            data: fetchers.map(serializeFetcher),
+            message: 'Fetchers retrieved',
+        });
     } catch (err) {
         next(err);
     }
@@ -30,7 +34,7 @@ export const getFetcherById = async (req: Request, res: Response, next: NextFunc
     try {
         const { fetcherId } = req.params;
         const fetcher = await fetcherService.getFetcherById(fetcherId);
-        return sendSuccess(res, { data: fetcher, message: 'Fetcher retrieved' });
+        return sendSuccess(res, { data: serializeFetcher(fetcher), message: 'Fetcher retrieved' });
     } catch (err) {
         next(err);
     }
