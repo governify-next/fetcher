@@ -667,6 +667,16 @@ components:
                                     owner: governify
                                     repository: fetcher
                                     installationId: 12345678
+                        snapshotCaptureWithTestToken:
+                            summary: Direct observation of a snapshot source using a test token
+                            value:
+                                temporalContext:
+                                    effectiveAt: '2026-04-10T09:30:00.000Z'
+                                    mode: CAPTURE
+                                fetcherConfig:
+                                    owner: governify
+                                    repository: fetcher
+                                    testToken: ghp_test_token_example
                         historicalReplay:
                             summary: Direct historical query for a past instant
                             value:
@@ -1013,8 +1023,8 @@ components:
         FetcherConfig:
             description: |
                 Fetcher-specific configuration. GitHub repository fetchers use `owner`, `repository`,
-                and `installationId`; GitHub ProjectV2 fetchers use `projectIds` and
-                `installationId`; GitLab fetchers use `projectPath`, `token`, and an optional
+                and either `installationId` or `testToken`; GitHub ProjectV2 fetchers use `projectIds`
+                and either `installationId` or `testToken`; GitLab fetchers use `projectPath`, `token`, and an optional
                 `baseUrl`; the ZenHub fetcher uses `workspaceId` and `token`; the Bluejay reporter
                 logs fetcher uses an empty object.
             oneOf:
@@ -1049,12 +1059,23 @@ components:
                     minimum: 1
                     description: |
                         GitHub App installation ID used to obtain the installation token for the
-                        GraphQL requests.
+                        GraphQL requests. Mutually exclusive with `testToken`.
                     example: 12345678
+                testToken:
+                    type: string
+                    minLength: 1
+                    description: |
+                        GitHub personal access token used directly for the GraphQL requests instead of
+                        an installation token. Intended for testing and mutually exclusive with `installationId`.
+                    example: ghp_test_token_example
             required:
                 - owner
                 - repository
-                - installationId
+            oneOf:
+                - required:
+                      - installationId
+                - required:
+                      - testToken
 
         GitHubProjectV2FetcherConfig:
             type: object
@@ -1075,11 +1096,23 @@ components:
                     minimum: 1
                     description: |
                         GitHub App installation ID used to obtain the installation token for the
-                        GraphQL requests.
+                        GraphQL requests. Mutually exclusive with `testToken`.
                     example: 12345678
+                testToken:
+                    type: string
+                    minLength: 1
+                    description: |
+                        GitHub personal access token used directly for the GraphQL requests instead of
+                        an installation token. Intended for testing; it is stored as part of
+                        `fetcherConfig`. Mutually exclusive with `installationId`.
+                    example: ghp_test_token_example
             required:
                 - projectIds
-                - installationId
+            oneOf:
+                - required:
+                      - installationId
+                - required:
+                      - testToken
 
         GitLabFetcherConfig:
             type: object

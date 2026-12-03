@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { IFetcher } from '../../../../../types/fetcher.js';
 import { TemporalCapability } from '../../../../../types/temporal.js';
 import { githubGraphQL } from '../../../utils/github.api.util.js';
-import { getInstallationToken } from '../../../utils/github.installationToken.js';
+import { checkExactlyOneAuth, resolveGithubToken } from '../../../utils/github.auth.js';
 
 const getProjectItems = async (projectId: string, token: string) => {
     const items = [];
@@ -208,17 +208,21 @@ export const FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS: IFetcher = {
             'Fetches every raw item from all GitHub ProjectsV2 attached to a repository, including its status, linked branches and closing pull requests.',
         example: '',
     },
-    fetcherConfigSchema: z.object({
-        projectIds: z.array(z.string()),
-        installationId: z.coerce.number().int().positive(),
-    }),
+    fetcherConfigSchema: z
+        .object({
+            projectIds: z.array(z.string()),
+            installationId: z.coerce.number().int().positive().optional(),
+            testToken: z.string().min(1).optional(),
+        })
+        .refine(...checkExactlyOneAuth),
     fetch: async (fetcherConfig) => {
-        const { projectIds, installationId } = fetcherConfig as {
+        const { projectIds, ...auth } = fetcherConfig as {
             projectIds: string[];
-            installationId: number;
+            installationId?: number;
+            testToken?: string;
         };
 
-        const token = await getInstallationToken(installationId);
+        const token = await resolveGithubToken(auth);
         const items = [];
         for (const projectId of projectIds) {
             const projectItems = await getProjectItems(projectId, token);
@@ -237,17 +241,21 @@ export const FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS: IFetcher = {
             'Fetches every raw item from all GitHub ProjectsV2 attached to a repository, including its status, assignee, issue type and linked pull request history.',
         example: '',
     },
-    fetcherConfigSchema: z.object({
-        projectIds: z.array(z.string()),
-        installationId: z.coerce.number().int().positive(),
-    }),
+    fetcherConfigSchema: z
+        .object({
+            projectIds: z.array(z.string()),
+            installationId: z.coerce.number().int().positive().optional(),
+            testToken: z.string().min(1).optional(),
+        })
+        .refine(...checkExactlyOneAuth),
     fetch: async (fetcherConfig) => {
-        const { projectIds, installationId } = fetcherConfig as {
+        const { projectIds, ...auth } = fetcherConfig as {
             projectIds: string[];
-            installationId: number;
+            installationId?: number;
+            testToken?: string;
         };
 
-        const token = await getInstallationToken(installationId);
+        const token = await resolveGithubToken(auth);
         const items = [];
         for (const projectId of projectIds) {
             const projectItems = await getHistoricalProjectItems(projectId, token);
