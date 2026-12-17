@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.4.0](https://github.com/governify-next/fetcher/compare/v1.3.0...v1.4.0) (2026-12-17)
+
+
+### Features
+
+* add testToken for installationId fetchers ([dd7a970](https://github.com/governify-next/fetcher/commit/dd7a97029092324dff2190d6d348bd9e6871c7ce))
+* add url field in github fetchers ([95858fa](https://github.com/governify-next/fetcher/commit/95858fa9d9e2868e8fee2469cf3fc84b9ec18800))
+* add url field in github fetchers ([013ea15](https://github.com/governify-next/fetcher/commit/013ea15b821c2c05e3d4fef8132f7004771e213f))
+* implement GitLab fetchers ([294a40a](https://github.com/governify-next/fetcher/commit/294a40a19b4ea370f5d9c71bd199f2b0bb50484a))
+* implement GitLab fetchers ([eef7afd](https://github.com/governify-next/fetcher/commit/eef7afd295ed7c9afe7c379a12697a82b2db09fe))
+* new release ([e970fb0](https://github.com/governify-next/fetcher/commit/e970fb0bc8c5f9c41173b86857f6ed608483b22c))
+* restore GitHub ProjectV2 historical item fetcher ([fcf24d5](https://github.com/governify-next/fetcher/commit/fcf24d56560af65aa7110a01f5446841e206bfff))
+* serialize fetchers config to JSON schema ([cd387e6](https://github.com/governify-next/fetcher/commit/cd387e6b662dae1f3829c71c7aa985dbe506eb89))
+* update swagger doc with current state ([75f527e](https://github.com/governify-next/fetcher/commit/75f527eb95a4b13c6bb62141795eb37b26aefeb3))
+
+
+### Bug Fixes
+
+* ensure fetchServiceToken is awaited before starting the server ([5216ab2](https://github.com/governify-next/fetcher/commit/5216ab2b99e748e83e2c1e38769bcb1154847715))
+* initialize GITHUB_APP_ID in environment configuration ([5d5ae4d](https://github.com/governify-next/fetcher/commit/5d5ae4db3217df4eb30910ef74216882624f183b))
+* unify authentication scheme to BearerAuth across API endpoints ([7d0daf7](https://github.com/governify-next/fetcher/commit/7d0daf7a9d2aa34bdd72f4f3b329deeb0a3798e9))
+* update setCacheIfNotExists to return null for Redis unavailability ([7e7a27a](https://github.com/governify-next/fetcher/commit/7e7a27ad3b2e1efaac233a1dbd169207d4097e99))
+
 ## [1.3.0](https://github.com/governify-next/fetcher/compare/v1.2.1...v1.3.0) (2026-09-29)
 
 
