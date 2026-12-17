@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { IFetcher } from '../../../../types/fetcher.js';
-import { TemporalCapability } from '../../../../types/temporal.js';
-import { githubGraphQL } from '../../utils/github.api.util.js';
-import { getInstallationToken } from '../../utils/github.installationToken.js';
+import { IFetcher } from '../../../../../types/fetcher.js';
+import { TemporalCapability } from '../../../../../types/temporal.js';
+import { githubGraphQL } from '../../../utils/github.api.util.js';
+import { checkExactlyOneAuth, resolveGithubToken } from '../../../utils/github.auth.js';
 
 export const getGithubIssues = async (
     owner: string,
@@ -24,6 +24,7 @@ export const getGithubIssues = async (
                     nodes {
                         number
                         title
+                        url
                         updatedAt
                         createdAt
                         assignees(first: 10) {
@@ -69,28 +70,32 @@ export const getGithubIssues = async (
     return githubIssues;
 };
 
-export const FT_GQL_GITHUB_ISSUES: IFetcher = {
-    id: 'FT_GQL_GITHUB_ISSUES',
+export const FT_SNAP_GQL_GITHUB_ISSUES: IFetcher = {
+    id: 'FT_SNAP_GQL_GITHUB_ISSUES',
     temporalCapability: TemporalCapability.SNAPSHOT,
-    moreInfo: {
+    info: {
         title: 'GitHub Issues Fetcher',
         description:
-            'Fetches every raw issue of a GitHub repository, including assignees, linked branches and closing pull request references.',
+            'Fetches every raw issue of a GitHub repository, including its linked branches and closing pull requests.',
         example: '',
     },
-    fetcherConfigSchema: z.object({
-        owner: z.string(),
-        repository: z.string(),
-        installationId: z.coerce.number().int().positive(),
-    }),
+    fetcherConfigSchema: z
+        .object({
+            owner: z.string(),
+            repository: z.string(),
+            installationId: z.coerce.number().int().positive().optional(),
+            testToken: z.string().min(1).optional(),
+        })
+        .refine(...checkExactlyOneAuth),
     fetch: async (fetcherConfig) => {
-        const { owner, repository, installationId } = fetcherConfig as {
+        const { owner, repository, ...auth } = fetcherConfig as {
             owner: string;
             repository: string;
-            installationId: number;
+            installationId?: number;
+            testToken?: string;
         };
 
-        const token = await getInstallationToken(installationId);
+        const token = await resolveGithubToken(auth);
         return { data: await getGithubIssues(owner, repository, token) };
     },
 };

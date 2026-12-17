@@ -4,7 +4,7 @@ import { TemporalCapability } from './temporal.js';
 export interface IFetcher {
     id: string;
     temporalCapability: TemporalCapability;
-    moreInfo: {
+    info: {
         title: string;
         description: string;
         example: string;
